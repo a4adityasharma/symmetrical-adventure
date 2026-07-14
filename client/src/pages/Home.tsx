@@ -12,7 +12,9 @@ import {
   generateQRCodeSVG,
   downloadQRCode,
 } from "@/lib/qrGenerator";
-import { Menu, X } from "lucide-react";
+import { Menu, X, QrCode, ScanLine } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { QRScanner } from "@/components/QRScanner";
 
 /**
  * Home Page - QR Code Generator
@@ -251,77 +253,97 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Generator Section */}
+      {/* App Section */}
       <section id="generator" className="py-12 md:py-16">
         <div className="container">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            Create Your QR Code
-          </h2>
+          <Tabs defaultValue="generate" className="w-full">
+            <div className="flex flex-col items-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-center mb-6">
+                QR Code Tools
+              </h2>
+              <TabsList className="grid w-full max-w-md grid-cols-2">
+                <TabsTrigger value="generate" className="flex items-center gap-2">
+                  <QrCode className="w-4 h-4" />
+                  Generate
+                </TabsTrigger>
+                <TabsTrigger value="scan" className="flex items-center gap-2">
+                  <ScanLine className="w-4 h-4" />
+                  Scan
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
-          {/* QR Type Selector */}
-          <div className="mb-12">
-            <h3 className="text-lg font-semibold mb-6">Select QR Code Type</h3>
-            <QRTypeSelector
-              selectedType={selectedType}
-              onSelectType={setSelectedType}
-            />
-          </div>
-
-          {/* Main Content Grid */}
-          {selectedType && (
-            <div className="grid lg:grid-cols-3 gap-8">
-              {/* Left Column - Form */}
-              <div className="lg:col-span-2 space-y-8">
-                <div className="p-6 bg-card rounded-lg border border-border">
-                  <h3 className="text-lg font-semibold mb-6">Enter Details</h3>
-                  <QRForm
-                    type={selectedType}
-                    formData={formData}
-                    onFormDataChange={setFormData}
-                    onGenerate={handleGenerateQR}
-                    isGenerating={isGenerating}
-                  />
-                </div>
-
-                {/* QR Display */}
-                {generatedQR && (
-                  <div>
-                    <h3 className="text-lg font-semibold mb-6">Your QR Code</h3>
-                    <QRDisplay
-                      qrCode={generatedQR}
-                      onRegenerate={handleGenerateQR}
-                      onDownload={handleDownload}
-                      isLoading={isGenerating}
-                    />
-                  </div>
-                )}
-              </div>
-
-              {/* Right Column - Customizer */}
+            <TabsContent value="generate" className="space-y-12">
+              {/* QR Type Selector */}
               <div>
-                <QRCustomizer
-                  qrColor={qrColor}
-                  bgColor={bgColor}
-                  size={size}
-                  logoUrl={logoUrl}
-                  logoSize={logoSize}
-                  onQRColorChange={setQRColor}
-                  onBgColorChange={setBgColor}
-                  onSizeChange={setSize}
-                  onLogoUrlChange={setLogoUrl}
-                  onLogoSizeChange={setLogoSize}
+                <h3 className="text-lg font-semibold mb-6">Select QR Code Type</h3>
+                <QRTypeSelector
+                  selectedType={selectedType}
+                  onSelectType={setSelectedType}
                 />
               </div>
-            </div>
-          )}
 
-          {!selectedType && (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground text-lg">
-                Select a QR code type above to get started
-              </p>
-            </div>
-          )}
+              {/* Main Content Grid */}
+              {selectedType && (
+                <div className="grid lg:grid-cols-3 gap-8">
+                  {/* Left Column - Form */}
+                  <div className="lg:col-span-2 space-y-8">
+                    <div className="p-6 bg-card rounded-lg border border-border">
+                      <h3 className="text-lg font-semibold mb-6">Enter Details</h3>
+                      <QRForm
+                        type={selectedType}
+                        formData={formData}
+                        onFormDataChange={setFormData}
+                        onGenerate={handleGenerateQR}
+                        isGenerating={isGenerating}
+                      />
+                    </div>
+
+                    {/* QR Display */}
+                    {generatedQR && (
+                      <div>
+                        <h3 className="text-lg font-semibold mb-6">Your QR Code</h3>
+                        <QRDisplay
+                          qrCode={generatedQR}
+                          onRegenerate={handleGenerateQR}
+                          onDownload={handleDownload}
+                          isLoading={isGenerating}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Right Column - Customizer */}
+                  <div>
+                    <QRCustomizer
+                      qrColor={qrColor}
+                      bgColor={bgColor}
+                      size={size}
+                      logoUrl={logoUrl}
+                      logoSize={logoSize}
+                      onQRColorChange={setQRColor}
+                      onBgColorChange={setBgColor}
+                      onSizeChange={setSize}
+                      onLogoUrlChange={setLogoUrl}
+                      onLogoSizeChange={setLogoSize}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {!selectedType && (
+                <div className="text-center py-12">
+                  <p className="text-muted-foreground text-lg">
+                    Select a QR code type above to get started
+                  </p>
+                </div>
+              )}
+            </TabsContent>
+
+            <TabsContent value="scan">
+              <QRScanner />
+            </TabsContent>
+          </Tabs>
         </div>
       </section>
 
